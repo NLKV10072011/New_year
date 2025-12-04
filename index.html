@@ -21,7 +21,11 @@
             background-image: radial-gradient(circle at 10% 20%, rgba(198,40,40,0.1) 0%, transparent 20%),
                             radial-gradient(circle at 90% 80%, rgba(255,179,0,0.1) 0%, transparent 20%);
         }
-        body.light-mode { background:#f9f5e7; color:#333; }
+        body.light-mode { 
+            background:#f9f5e7; color:#333;
+            background-image: radial-gradient(circle at 10% 20%, rgba(255,152,0,0.1) 0%, transparent 20%),
+                            radial-gradient(circle at 90% 80%, rgba(255,193,7,0.1) 0%, transparent 20%);
+        }
         
         /* Font Styles */
         body.font-calligraphy { font-family: var(--font-calligraphy); }
@@ -148,20 +152,107 @@
         .flower { color:#ffeb3b; } /* Mai vàng */
         .flower.dao { color:#e91e63; } /* Đào hồng */
         
-        /* Light Mode */
-        .light-mode .btn, .light-mode .tab-btn { background:rgba(255,193,7,0.1); border:1px solid rgba(255,193,7,0.3); color:#5d4037; }
-        .light-mode .btn:hover, .light-mode .tab-btn.active { background:#ff9800; color:white; }
-        .light-mode .section-title, .light-mode .calendar-title { color:#5d4037; }
-        .light-mode .date-info { background:rgba(255,152,0,0.1); color:#5d4037; }
+        /* ============ LIGHT MODE STYLES ============ */
+        .light-mode .btn, .light-mode .tab-btn { 
+            background:rgba(255,193,7,0.1); 
+            border:1px solid rgba(255,193,7,0.3); 
+            color:#5d4037; 
+        }
+        .light-mode .btn:hover, .light-mode .tab-btn.active { 
+            background:#ff9800; 
+            color:white; 
+        }
+        .light-mode .section-title, .light-mode .calendar-title { 
+            color:#5d4037; 
+        }
+        .light-mode .date-info { 
+            background:rgba(255,152,0,0.1); 
+            color:#5d4037; 
+        }
         .light-mode .message-box, .light-mode .calendar-container,
-        .light-mode .modal-content { background:rgba(255,255,255,0.9); }
-        .light-mode .countdown-value, .light-mode .calendar-day.lunar { color:#ff9800; }
-        .light-mode .countdown-label, .light-mode .message-content { color:rgba(0,0,0,0.7); }
-        .light-mode footer { border-top:1px solid rgba(0,0,0,0.1); }
-        .light-mode .calendar-day { background:rgba(255,255,255,0.7); }
-        .light-mode .calendar-day.today { background:rgba(255,152,0,0.2); }
-        .light-mode .calendar-day.holiday { background:rgba(255,152,0,0.1); }
-        .light-mode .calendar-day.good { background:rgba(46,125,50,0.2); }
+        .light-mode .modal-content { 
+            background:rgba(255,255,255,0.9); 
+            color:#333;
+        }
+        .light-mode .countdown-value, .light-mode .calendar-day.lunar { 
+            color:#ff9800; 
+        }
+        .light-mode .countdown-label, .light-mode .message-content { 
+            color:rgba(0,0,0,0.7); 
+        }
+        .light-mode footer { 
+            border-top:1px solid rgba(0,0,0,0.1); 
+        }
+        .light-mode .calendar-day { 
+            background:rgba(255,255,255,0.7); 
+            color:#333;
+        }
+        .light-mode .calendar-day.sun { 
+            color:#c62828; 
+        }
+        .light-mode .calendar-day.today { 
+            background:rgba(255,152,0,0.2); 
+        }
+        .light-mode .calendar-day.holiday { 
+            background:rgba(255,152,0,0.1); 
+        }
+        .light-mode .calendar-day.good { 
+            background:rgba(46,125,50,0.2); 
+        }
+        .light-mode .calendar-weekday {
+            color:#ff6d00;
+        }
+        .light-mode .countdown-item {
+            background:rgba(255,193,7,0.1);
+            border:1px solid rgba(255,193,7,0.3);
+        }
+        .light-mode .game-card {
+            background:rgba(255,255,255,0.8);
+            color:#333;
+        }
+        .light-mode .game-card p {
+            color:rgba(0,0,0,0.7);
+        }
+        .light-mode .game-card h3 {
+            color:#ff6d00;
+        }
+        .light-mode .theme-btn {
+            color:#333;
+        }
+        .light-mode .font-btn {
+            color:#333;
+        }
+        .light-mode .zodiac-btn {
+            background:rgba(255,193,7,0.1);
+            border:1px solid rgba(255,193,7,0.3);
+        }
+        .light-mode .zodiac-btn.active {
+            background:#ff9800;
+            color:white;
+        }
+        .light-mode .user-counter {
+            background:rgba(255,152,0,0.9);
+            color:white;
+        }
+        .light-mode .red-envelope i {
+            color:#f44336;
+        }
+        .light-mode .envelope-text {
+            color:#ff6d00;
+        }
+        .light-mode .game-stat-value {
+            color:#ff6d00;
+        }
+        .light-mode .game-stat-label {
+            color:rgba(0,0,0,0.7);
+        }
+        
+        /* Hiệu ứng chuyển tiếp mượt mà */
+        body, .btn, .countdown-item, .game-card, .calendar-day, .modal-content,
+        .message-box, .calendar-container, .logo h1, .section-title {
+            transition: background-color 0.5s ease, color 0.5s ease, 
+                       border-color 0.5s ease, transform 0.3s ease;
+        }
         
         @media (max-width:992px) {
             .countdown-item { min-width:100px; padding:15px 10px; }
@@ -270,6 +361,10 @@
                     <h1>Tết Âm Lịch 2026</h1>
                 </div>
                 <div class="header-controls">
+                    <!-- NÚT CHẾ ĐỘ SÁNG/TỐI ĐÃ ĐƯỢC THÊM -->
+                    <button class="btn" id="lightDarkToggle">
+                        <i class="fas fa-moon"></i> <span id="lightDarkText">Chế độ sáng</span>
+                    </button>
                     <button class="btn" id="musicToggle"><i class="fas fa-music"></i> <span id="musicText">Bật Nhạc</span></button>
                     <button class="btn" id="themeToggle"><i class="fas fa-palette"></i> Theme</button>
                     <button class="btn" id="fontToggle"><i class="fas fa-font"></i> Phông Chữ</button>
@@ -481,18 +576,21 @@
         };
         
         // ==================== BIẾN TOÀN CỤC ====================
-        let isMusic = false, isDark = true, selectedTheme = 'phao-hoa', selectedFont = 'calligraphy';
+        let isMusic = false, isDarkMode = true, selectedTheme = 'phao-hoa', selectedFont = 'calligraphy';
         let userCount = 256;
         let drumBeating = false;
         let currentMonth = 1, currentYear = 2026;
         let activeGame = null;
         let gameInterval = null;
+        let originalCreateFirework = null;
+        let fireworks = [];
         
         // ==================== DOM ELEMENTS ====================
         const daysEl = document.getElementById('days'), hoursEl = document.getElementById('hours');
         const minutesEl = document.getElementById('minutes'), secondsEl = document.getElementById('seconds');
         const newYearMessageEl = document.getElementById('newYearMessage');
         const musicBtn = document.getElementById('musicToggle'), musicText = document.getElementById('musicText');
+        const lightDarkToggle = document.getElementById('lightDarkToggle'), lightDarkText = document.getElementById('lightDarkText');
         const themeBtn = document.getElementById('themeToggle'), fontToggle = document.getElementById('fontToggle');
         const newMessageBtn = document.getElementById('newMessageBtn'), shareMessageBtn = document.getElementById('shareMessageBtn');
         const fireworksBtn = document.getElementById('fireworksBtn'), screenshotBtn = document.getElementById('screenshotBtn');
@@ -522,6 +620,7 @@
             initGames();
             initEvents();
             initEffects();
+            initLightDarkMode();
             
             // Cập nhật số người xem mỗi 30 giây
             setInterval(() => {
@@ -703,6 +802,52 @@
             generateCalendar();
         }
         
+        // ==================== CHẾ ĐỘ SÁNG/TỐI ====================
+        function initLightDarkMode() {
+    // Kiểm tra lưu trữ cục bộ
+    const savedMode = localStorage.getItem('tetLightMode');
+    if (savedMode === 'light') {
+        enableLightMode();
+    } else {
+        // Mặc định là dark mode
+        enableLightMode();
+    }
+    
+    // Sự kiện click nút chuyển đổi
+    lightDarkToggle.addEventListener('click', toggleLightDarkMode);
+}
+        
+        function toggleLightDarkMode() {
+            if (isDarkMode) {
+                enableLightMode();
+            } else {
+                enableDarkMode();
+            }
+            localStorage.setItem('tetLightMode', isDarkMode ? 'dark' : 'light');
+        }
+        
+        function enableLightMode() {
+            document.body.classList.add('light-mode');
+            const icon = lightDarkToggle.querySelector('i');
+            icon.className = 'fas fa-sun';
+            lightDarkText.textContent = 'Chế độ tối';
+            isDarkMode = false;
+            
+            // Cập nhật hiệu ứng cho Light Mode
+            updateEffectsForLightMode();
+        }
+        
+        function enableDarkMode() {
+            document.body.classList.remove('light-mode');
+            const icon = lightDarkToggle.querySelector('i');
+            icon.className = 'fas fa-moon';
+            lightDarkText.textContent = 'Chế độ sáng';
+            isDarkMode = true;
+            
+            // Khôi phục hiệu ứng Dark Mode
+            updateEffectsForDarkMode();
+        }
+        
         // ==================== THEMES & FONTS ====================
         function initThemes() {
             // Load saved theme
@@ -737,14 +882,32 @@
                 
                 // Change background based on theme
                 let bg = '';
+                let lightModeBg = '';
                 switch(theme) {
-                    case 'mai': bg = 'radial-gradient(circle at 10% 20%, rgba(255,235,59,0.15) 0%, transparent 25%), radial-gradient(circle at 90% 80%, rgba(255,152,0,0.15) 0%, transparent 25%)'; break;
-                    case 'dao': bg = 'radial-gradient(circle at 10% 20%, rgba(244,143,177,0.15) 0%, transparent 25%), radial-gradient(circle at 90% 80%, rgba(233,30,99,0.15) 0%, transparent 25%)'; break;
-                    case 'phao-hoa': bg = 'radial-gradient(circle at 10% 20%, rgba(198,40,40,0.15) 0%, transparent 25%), radial-gradient(circle at 90% 80%, rgba(255,152,0,0.15) 0%, transparent 25%)'; break;
-                    case 'rong': bg = 'radial-gradient(circle at 10% 20%, rgba(74,20,140,0.15) 0%, transparent 25%), radial-gradient(circle at 90% 80%, rgba(33,150,243,0.15) 0%, transparent 25%)'; break;
+                    case 'mai': 
+                        bg = 'radial-gradient(circle at 10% 20%, rgba(255,235,59,0.15) 0%, transparent 25%), radial-gradient(circle at 90% 80%, rgba(255,152,0,0.15) 0%, transparent 25%)';
+                        lightModeBg = 'radial-gradient(circle at 10% 20%, rgba(255,235,59,0.25) 0%, transparent 25%), radial-gradient(circle at 90% 80%, rgba(255,152,0,0.25) 0%, transparent 25%)';
+                        break;
+                    case 'dao': 
+                        bg = 'radial-gradient(circle at 10% 20%, rgba(244,143,177,0.15) 0%, transparent 25%), radial-gradient(circle at 90% 80%, rgba(233,30,99,0.15) 0%, transparent 25%)';
+                        lightModeBg = 'radial-gradient(circle at 10% 20%, rgba(244,143,177,0.25) 0%, transparent 25%), radial-gradient(circle at 90% 80%, rgba(233,30,99,0.25) 0%, transparent 25%)';
+                        break;
+                    case 'phao-hoa': 
+                        bg = 'radial-gradient(circle at 10% 20%, rgba(198,40,40,0.15) 0%, transparent 25%), radial-gradient(circle at 90% 80%, rgba(255,152,0,0.15) 0%, transparent 25%)';
+                        lightModeBg = 'radial-gradient(circle at 10% 20%, rgba(198,40,40,0.25) 0%, transparent 25%), radial-gradient(circle at 90% 80%, rgba(255,152,0,0.25) 0%, transparent 25%)';
+                        break;
+                    case 'rong': 
+                        bg = 'radial-gradient(circle at 10% 20%, rgba(74,20,140,0.15) 0%, transparent 25%), radial-gradient(circle at 90% 80%, rgba(33,150,243,0.15) 0%, transparent 25%)';
+                        lightModeBg = 'radial-gradient(circle at 10% 20%, rgba(74,20,140,0.25) 0%, transparent 25%), radial-gradient(circle at 90% 80%, rgba(33,150,243,0.25) 0%, transparent 25%)';
+                        break;
                 }
                 
-                document.body.style.backgroundImage = bg;
+                if (isDarkMode) {
+                    document.body.style.backgroundImage = bg;
+                } else {
+                    document.body.style.backgroundImage = lightModeBg;
+                }
+                
                 createFlowers(theme === 'mai' || theme === 'dao' ? theme : 'mai');
             }, 50);
         }
@@ -1262,15 +1425,78 @@
                 }
             }
             
-            let fireworks = [];
+            // Light mode fireworks
+            class LightFirework {
+                constructor(x, y) {
+                    this.x = x;
+                    this.y = y;
+                    this.particles = [];
+                    this.createParticles();
+                }
+                
+                createParticles() {
+                    for(let i = 0; i < 50; i++) {
+                        const angle = Math.random() * Math.PI * 2;
+                        const speed = Math.random() * 3 + 1;
+                        const colors = ['#ff6d00', '#ffab00', '#ffd600', '#ff4081', '#7b1fa2'];
+                        const color = colors[Math.floor(Math.random() * colors.length)];
+                        
+                        this.particles.push({
+                            x: this.x,
+                            y: this.y,
+                            vx: Math.cos(angle) * speed,
+                            vy: Math.sin(angle) * speed,
+                            color: color,
+                            life: 100,
+                            size: Math.random() * 2 + 1
+                        });
+                    }
+                }
+                
+                update() {
+                    for(let i = this.particles.length - 1; i >= 0; i--) {
+                        const p = this.particles[i];
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += 0.05;
+                        p.life--;
+                        
+                        if(p.life <= 0) {
+                            this.particles.splice(i, 1);
+                        }
+                    }
+                    return this.particles.length > 0;
+                }
+                
+                draw() {
+                    for(const p of this.particles) {
+                        ctx.globalAlpha = p.life / 100;
+                        ctx.fillStyle = p.color;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    ctx.globalAlpha = 1;
+                }
+            }
+            
+            fireworks = [];
             
             function createFirework(x, y) {
                 if(!x || !y) {
                     x = Math.random() * canvas.width;
                     y = Math.random() * canvas.height / 2;
                 }
-                fireworks.push(new Firework(x, y));
+                
+                if (isDarkMode) {
+                    fireworks.push(new Firework(x, y));
+                } else {
+                    fireworks.push(new LightFirework(x, y));
+                }
             }
+            
+            // Save original function
+            originalCreateFirework = createFirework;
             
             function animate() {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -1331,6 +1557,43 @@
                     setTimeout(() => flower.remove(), (duration + delay) * 1000);
                 }, i * 300);
             }
+        }
+        
+        // Cập nhật hiệu ứng cho Light Mode
+        function updateEffectsForLightMode() {
+            // Update fireworks color
+            window.createFirework = function(x, y) {
+                if(!x || !y) {
+                    x = Math.random() * canvas.width;
+                    y = Math.random() * canvas.height / 2;
+                }
+                fireworks.push(new LightFirework(x, y));
+            };
+            
+            // Update flower colors for light mode
+            const flowers = document.querySelectorAll('.flower');
+            flowers.forEach(flower => {
+                if (flower.classList.contains('mai')) {
+                    flower.style.color = '#ffca28';
+                } else if (flower.classList.contains('dao')) {
+                    flower.style.color = '#f06292';
+                }
+            });
+        }
+        
+        // Khôi phục hiệu ứng Dark Mode
+        function updateEffectsForDarkMode() {
+            window.createFirework = originalCreateFirework;
+            
+            // Restore flower colors for dark mode
+            const flowers = document.querySelectorAll('.flower');
+            flowers.forEach(flower => {
+                if (flower.classList.contains('mai')) {
+                    flower.style.color = '#ffeb3b';
+                } else if (flower.classList.contains('dao')) {
+                    flower.style.color = '#e91e63';
+                }
+            });
         }
         
         // ==================== SỰ KIỆN ====================
@@ -1427,7 +1690,7 @@
             // Share
             shareBtn.addEventListener('click', () => showModal(shareModal));
             
-                    // Mở Facebook cá nhân
+            // Mở Facebook cá nhân
             document.getElementById('shareFacebook').addEventListener('click', () => {
                 window.open("https://www.facebook.com/nguyen.van.483149", "_blank");
             });
